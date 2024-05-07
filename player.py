@@ -1,12 +1,19 @@
 class Player:
-    def __init__(self):
-        self.no_coins = 0
+    def __init__(self,color):
+        self.no_coins = 30
+        self.color = color
+        self.collected = 0
+        
         
 
 
-# class Human(Player):
-#     def __init__(self):
+class HumanPlayer(Player):
+    def __init__(self):
+         super.__init__(self)
 
 
 
-# class Computer(Player):
+
+class ComputerPlayer(Player):
+    def __init__(self):
+        super.__init__(self)
