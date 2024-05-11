@@ -8,10 +8,10 @@ class Controller:
         self.player1 = player1
         self.player2 = player2
 
-    def getMove(self, player, row, column) :
+    def getMove(self, player) :
      self.board  
 
-     def run(self):
+    def run(self):
         print("Welcome to Othello Game!")
         self.player1.color = input("Choose your color: White(W) or Black(B)")
         if self.player1.color == "W" :
@@ -22,7 +22,16 @@ class Controller:
         turn = False
         while not self.board.gameOver() :
             if turn : 
-                print("Enter your next move")
+                row, column = int(input("Player1, Enter your next move x, y"))
+                self.board.updateBoard(row, column, player)
+                self.board.updateCoins(self.player1, self.player2)
+            else:
+                
+
+        
+            
+              
+               
         
 
         

@@ -1,3 +1,4 @@
+
 class Player:
     def __init__(self,color):
         self.no_coins = 30
@@ -15,5 +16,31 @@ class HumanPlayer(Player):
 
 
 class ComputerPlayer(Player):
-    def __init__(self):
-        super.__init__(self)
+     
+    def __init__(self, color, difficulty):
+            super().__init__(color)
+            self.difficulty = difficulty
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    

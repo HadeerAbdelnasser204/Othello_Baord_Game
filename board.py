@@ -7,6 +7,7 @@ class Board :
         self.board[3][4] = "B"
         self.board[4][4] = "W"
         self.board[4][3] = "B"
+        
 
 
 
@@ -54,6 +55,21 @@ class Board :
                     break
         self.display_board()
         return
+    
+    def updateCoins(self, player1, player2):
+        player1.collected = 0
+        player2.collected = 0
+        for i in range(8):
+            for j in range(8):
+                if self.board[i][j] == player1.color:
+                    player1.collected += 1
+                elif self.board[i][j] == player2.color:
+                    player2.collected += 1
+                    
+
+
+
+        
     
     def gameOver(self, player1, player2):  
         full_cells = 0
