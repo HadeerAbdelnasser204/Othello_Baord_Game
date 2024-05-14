@@ -124,7 +124,14 @@ class Board:
                             break
                         else:
                             break
-        return valid_moves
+
+        # to get the unique points
+        unique_moves = []
+        for x in valid_moves:
+            if x not in unique_moves:
+                unique_moves.append(x)
+
+        return unique_moves
 
     def display_board(self, valid_moves=None):
         for i in range(8):

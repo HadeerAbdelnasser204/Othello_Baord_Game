@@ -2,6 +2,7 @@ from player import ComputerPlayer, HumanPlayer
 
 from board import Board
 
+
 class Controller:
     def __init__(self):
         self.board = Board()  
@@ -35,7 +36,6 @@ class Controller:
             valid_moves = self.board.get_all_valid_moves(current_player.color)
             self.board.display_board(valid_moves)
             print(valid_moves)
-
 
             if self.board.game_over() == 'F':
                 print("Board is full. Game over.")
@@ -98,17 +98,6 @@ class Controller:
             print(f"Black wins! Congratulations {black_player}")
         else:
             print("It's a draw!")
-
-    @staticmethod
-    def get_depth(difficulty):
-        if difficulty == 'E':
-            return 1
-        elif difficulty == 'M':
-            return 3
-        elif difficulty == 'H':
-            return 5
-
-    
 
     @staticmethod
     def get_depth(difficulty):
