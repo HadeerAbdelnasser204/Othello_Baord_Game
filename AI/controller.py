@@ -2,7 +2,6 @@ from player import ComputerPlayer, HumanPlayer
 
 from board import Board
 
-
 class Controller:
     def __init__(self):
         self.board = Board()  
@@ -29,6 +28,7 @@ class Controller:
             self.player2 = ComputerPlayer('W')
 
         current_player = self.player1  # Default to Player 1 starting
+        skip = 0  # Variable to count consecutive skips due to no valid moves
 
         while True:
             print(f"\nIt's {current_player.color}'s turn. Remaining coins: {current_player.coins}")
@@ -36,14 +36,21 @@ class Controller:
             self.board.display_board(valid_moves)
             print(valid_moves)
 
+
             if self.board.game_over() == 'F':
                 print("Board is full. Game over.")
                 break
 
             if not valid_moves:
                 print("No valid moves available.")
+                if skip == 1:  # This means two consecutive turns had no valid moves
+                    print("Two consecutive turns with no valid moves. Game over.")
+                    break
+                skip += 1  # Increment the skip counter because current player has no valid moves
                 current_player = self.player2 if current_player == self.player1 else self.player1
                 continue
+            else:
+                skip = 0  # Reset skip counter because there are valid moves
 
             if isinstance(current_player, HumanPlayer):
                 row, column = self.get_human_move(valid_moves)
@@ -78,7 +85,6 @@ class Controller:
                 elif self.board.board[i][j] == 'B':
                     black += 1
 
-        # Determine the player numbers for White and Black
         if self.player1.color == 'W':
             white_player = "Player 1"
             black_player = "Player 2"
@@ -93,6 +99,14 @@ class Controller:
         else:
             print("It's a draw!")
 
+    @staticmethod
+    def get_depth(difficulty):
+        if difficulty == 'E':
+            return 1
+        elif difficulty == 'M':
+            return 3
+        elif difficulty == 'H':
+            return 5
 
     
 
