@@ -3,8 +3,13 @@ from copy import deepcopy
 
 class Player:
     def __init__(self, color):
-        self.no_coins = 30
+        self.coins = 30
         self.color = color
+
+    def use_coin(self):
+        if self.coins > 0:
+            self.coins -= 1
+        return self.coins > 0  # Return False when coins run out
 
 
 class HumanPlayer(Player):

@@ -75,23 +75,13 @@ class Board:
         return self
 
     def game_over(self):
-        white = 0
-        black = 0
+        # Check if the board is completely full
         for i in range(8):
             for j in range(8):
-                if self.board[i][j] == 'W':
-                    white += 1
-                elif self.board[i][j] == 'B':
-                    black += 1
-
-        if white > black and white + black == 64:
-            return 'W'  # white wins
-        elif black > white and white + black == 64:
-            return 'B'  # black wins
-        elif white == black and white + black == 64:
-            return 'D'  # draw
-        else:
-            return 'N'  # game not over yet
+                if self.board[i][j] == 'o':  # 'o' indicates an empty space
+                    return 'N'  # Game is not over yet
+        # If no empty spaces are found, then the board is full
+        return 'F'  # Board is full
 
     def get_all_valid_moves(self, color):
         valid_moves = []
@@ -136,9 +126,12 @@ class Board:
                             break
         return valid_moves
 
-    def display_board(self):
+    def display_board(self, valid_moves=None):
         for i in range(8):
             print(" ")
             for j in range(8):
-                print(f"{self.board[i][j]:>2}", end="")
+                if valid_moves and [i, j] in valid_moves:
+                    print(f" *", end="")  # Highlight valid move with an asterisk
+                else:
+                    print(f"{self.board[i][j]:>2}", end="")
         print()
