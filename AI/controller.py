@@ -8,6 +8,7 @@ class Controller:
         self.board = Board()  
         self.player1 = None
         self.player2 = None
+        self.current_player = None
 
     def run(self):
         print("Welcome to Othello Game!")
@@ -24,16 +25,18 @@ class Controller:
         if color == 'W':
             self.player1 = HumanPlayer('W')
             self.player2 = ComputerPlayer('B')
+            self.current_player = self.player2
+
         else:
             self.player1 = HumanPlayer('B')
             self.player2 = ComputerPlayer('W')
+            self.current_player = self.player1
 
-        current_player = self.player1  # Default to Player 1 starting
         skip = 0  # Variable to count consecutive skips due to no valid moves
 
         while True:
-            print(f"\nIt's {current_player.color}'s turn. Remaining coins: {current_player.coins}")
-            valid_moves = self.board.get_all_valid_moves(current_player.color)
+            print(f"\nIt's {self.current_player.color}'s turn. Remaining coins: {self.current_player.coins}")
+            valid_moves = self.board.get_all_valid_moves(self.current_player.color)
             self.board.display_board(valid_moves)
             print(valid_moves)
 
@@ -47,22 +50,22 @@ class Controller:
                     print("Two consecutive turns with no valid moves. Game over.")
                     break
                 skip += 1  # Increment the skip counter because current player has no valid moves
-                current_player = self.player2 if current_player == self.player1 else self.player1
+                self.current_player = self.player2 if self.current_player == self.player1 else self.player1
                 continue
             else:
                 skip = 0  # Reset skip counter because there are valid moves
 
-            if isinstance(current_player, HumanPlayer):
+            if isinstance(self.current_player, HumanPlayer):
                 row, column = self.get_human_move(valid_moves)
             else:
-                row, column = current_player.make_move(self.board, self.get_depth(difficulty))
+                row, column = self.current_player.make_move(self.board, self.get_depth(difficulty))
 
-            self.board.update_board(row, column, current_player.color)
-            if not current_player.use_coin():
-                print(f"{current_player.color} has run out of coins. Game over.")
+            self.board.update_board(row, column, self.current_player.color)
+            if not self.current_player.use_coin():
+                print(f"{self.current_player.color} has run out of coins. Game over.")
                 break
 
-            current_player = self.player2 if current_player == self.player1 else self.player1
+            self.current_player = self.player2 if self.current_player == self.player1 else self.player1
 
         self.board.display_board()
         self.announce_winner()
